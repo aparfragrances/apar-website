@@ -10,12 +10,16 @@
 <script src="assets/js/apar-cloud.js?v=8c3de711"></script>
 <script src="assets/js/dc-runtime.js?v=951ae391"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Apar Fragrances, Jaipur · APAR Gulkand, Tutti Frutti, Karonda Cherry &amp; Lacha Supari</title>
+<title>APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana &amp; Dry Fruits</title>
+<meta name="description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online with cash on delivery, or enquire for bulk supply.">
+<link rel="canonical" href="https://aparfragrances.com/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="APAR"><meta property="og:title" content="APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana &amp; Dry Fruits"><meta property="og:description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online with cash on delivery, or enquire for bulk supply."><meta property="og:url" content="https://aparfragrances.com/"><meta property="og:image" content="https://aparfragrances.com/assets/img/og-apar.jpg">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <x-dc>
 <helmet>
-<meta name="description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Karonda Cherry, Tutti Frutti, Lacha Tutti Frutti, Lacha Supari, combos and gift boxes. Shop online or enquire for bulk supply.">
+
 
 
 
@@ -779,7 +783,7 @@ class Component extends DCLogic {
     const S = window.AparStore, o = {}; S.persisted.forEach(k => o[k] = this.state[k]);
     try { localStorage.setItem(S.KEY, JSON.stringify(o)); } catch (e) {}
     const { page, id } = this.state.route, p = page === 'product' && S.find(id);
-    const t = { home: 'APAR · Premium Indian Food Products', shop: 'Shop APAR Products', cart: 'Cart · APAR', checkout: 'Checkout · APAR', b2b: 'Bulk Supply & Distributors · APAR', story: 'Our Story · APAR', faq: 'FAQs · APAR', contact: 'Contact APAR', account: 'My Account · APAR', track: 'Track Order · APAR', wishlist: 'Wishlist · APAR', gifting: 'Festive & Corporate Gifting · APAR', admin: 'Admin · APAR' }[page];
+    const t = { home: 'APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana & Dry Fruits', shop: 'Shop All APAR Products Online · Gulkand, Mukhwas, Makhana & More', cart: 'Cart · APAR', checkout: 'Checkout · APAR', b2b: 'Bulk Supply & Distributors · APAR', story: 'Our Story · APAR', faq: 'FAQs · APAR', contact: 'Contact APAR', account: 'My Account · APAR', track: 'Track Order · APAR', wishlist: 'Wishlist · APAR', gifting: 'Festive & Corporate Gifting · APAR', admin: 'Admin · APAR' }[page];
     document.title = p ? p.name + ' · Buy Online · APAR' : (t || 'APAR');
   }
   componentWillUnmount() { ['hashchange', 'resize', 'scroll'].forEach((e, i) => window.removeEventListener(e, [this.onHash, this.onResize, this.onScroll][i])); clearTimeout(this.bt); clearTimeout(this.tt); clearInterval(this.artT); }

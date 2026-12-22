@@ -108,15 +108,72 @@ module.exports = {
     hindi: 'दिवाली, शादी और कॉर्पोरेट गिफ्टिंग के लिए APAR गिफ्ट बॉक्स',
     intro: ['Share the taste of Jaipur. Our combos bring APAR favourites together in one order, ready for gifting or for stocking your kitchen.', 'For corporate gifting or large wedding orders, message us on WhatsApp for custom quantities and pricing.']
   },
+  // Category pages for the wider range. A page is built only when the live catalogue has visible products in that category.
+  cats: {
+    'makhana': {
+      kw: 'Makhana', title: 'Buy APAR Makhana Online · Phool Makhana & Roasted Makhana from Jaipur',
+      desc: 'Buy APAR makhana online: premium phool makhana (fox nuts) and crunchy roasted salted makhana. A light, wholesome snack for tea time, travel and fasting. Cash on delivery available.',
+      h1: 'APAR Makhana', sub: 'Phool makhana and roasted makhana, a light and wholesome snack',
+      hindi: 'मखाना ऑनलाइन खरीदें · APAR फूल मखाना और रोस्टेड मखाना',
+      intro: ['Makhana, also called fox nuts or lotus seeds, is one of India\'s favourite light snacks. APAR Makhana is cleaned and graded for big, crunchy pops in every pack.', 'Choose plain phool makhana to roast or cook at home, or ready-to-eat roasted salted makhana for snacking straight from the pack.'],
+      uses: ['Tea-time and evening snack', 'Office, school tiffin and travel munching', 'Makhana kheer and makhana curry', 'Roast at home with ghee and your favourite masala', 'Fasting (vrat) recipes with plain phool makhana'],
+      faqs: [['What is makhana?', 'Makhana (fox nuts or lotus seeds) are the popped seeds of the water lily plant. They are light, crunchy and widely eaten across India as a snack and in sweets like kheer.'], ['Is roasted makhana ready to eat?', 'Yes. APAR Roasted Salted Makhana is ready to eat straight from the pack. Phool makhana is plain and is usually roasted or cooked at home.'], ['How should I store makhana?', 'Close the pack tightly after opening and keep it in a cool, dry place so the makhana stays crunchy.'], ['Can I order makhana in bulk?', 'Yes. Retailers, caterers and corporate buyers can order in bulk. See our wholesale page or message us on WhatsApp.']]
+    },
+    'mukhwas': {
+      kw: 'Mukhwas', title: 'Buy APAR Mukhwas Online · Rajwadi Mukhwas, Meetha Saunf & Lucknowi Saunf',
+      desc: 'Buy APAR mukhwas online from Jaipur: Rajwadi Mukhwas, Meetha Saunf Mukhwas and fine Lucknowi Saunf. Traditional after-meal mouth fresheners for home, guests and weddings.',
+      h1: 'APAR Mukhwas', sub: 'Traditional after-meal mouth fresheners from Jaipur',
+      hindi: 'मुखवास ऑनलाइन खरीदें · राजवाड़ी मुखवास, मीठी सौंफ, लखनवी सौंफ',
+      intro: ['Mukhwas is the classic Indian after-meal mouth freshener: a blend of fennel, seeds and sweet, fragrant ingredients that leaves the mouth fresh after a meal.', 'From royal Rajwadi Mukhwas to colourful meetha saunf and fine Lucknowi saunf, APAR Mukhwas brings the taste of a Jaipur dining table to your home.'],
+      uses: ['After meals at home', 'Serving guests and visitors', 'Wedding, party and festive platters', 'Restaurant and hotel serving bowls', 'Return gifts and festive hampers'],
+      faqs: [['What is mukhwas?', 'Mukhwas is a traditional Indian mouth freshener eaten after meals, usually made with fennel (saunf), seeds and sweet or fragrant ingredients.'], ['What is the difference between meetha saunf and Lucknowi saunf?', 'Meetha saunf is fennel coated in sugar, often colourful and sweet. Lucknowi saunf is a fine, small and naturally sweet variety of fennel, eaten plain.'], ['How should I store mukhwas?', 'Keep the pack tightly closed in a cool, dry place away from sunlight.'], ['Do you supply mukhwas for weddings and restaurants?', 'Yes. We supply bulk packs for weddings, events, restaurants and hotels. Message us on WhatsApp for bulk prices.']]
+    },
+    'pocket-paan': {
+      kw: 'Pocket Paan', title: 'Buy APAR Pocket Paan Online · Meetha, Gulkand & Chocolate Paan',
+      desc: 'Buy APAR pocket paan online: ready-to-eat meetha paan, gulkand paan and chocolate paan from Jaipur. The taste of the paan shop at home, for parties, weddings and gifting.',
+      h1: 'APAR Pocket Paan', sub: 'Ready-to-eat sweet paan: meetha, gulkand and chocolate',
+      hindi: 'पॉकेट पान ऑनलाइन खरीदें · मीठा पान, गुलकंद पान, चॉकलेट पान',
+      intro: ['APAR Pocket Paan brings the much-loved meetha paan of the paan shop to your home, packed ready to eat.', 'Pick classic meetha paan, rose-rich gulkand paan made with APAR Gulkand, or chocolate paan, a favourite with kids.'],
+      uses: ['After meals at home', 'Birthday parties and kids\' parties', 'Weddings, receptions and events', 'Festive gifting and return gifts'],
+      faqs: [['Is pocket paan ready to eat?', 'Yes. APAR Pocket Paan is packed ready to eat. Just open and enjoy.'], ['Which pocket paan should I choose?', 'Meetha paan is the classic sweet paan, gulkand paan is rich with rose flavour, and chocolate paan is a favourite with kids. The full list of ingredients is printed on each pack.'], ['How should I store pocket paan?', 'Follow the storage instructions on the pack. Keep it cool for the best taste.'], ['Can I order pocket paan for a wedding or event?', 'Yes. Message us on WhatsApp with your quantity and date for bulk orders.']]
+    },
+    'murabba': {
+      kw: 'Murabba', title: 'Buy APAR Amla Murabba Online · Traditional Murabba from Jaipur',
+      desc: 'Buy APAR amla murabba online: whole Indian gooseberries slow-cooked in sugar syrup, the traditional way. A classic Indian winter treat. Cash on delivery available.',
+      h1: 'APAR Murabba', sub: 'Whole fruit, slow-cooked in sugar syrup, the traditional way',
+      hindi: 'आंवला मुरब्बा ऑनलाइन खरीदें · APAR मुरब्बा, जयपुर',
+      intro: ['Murabba is a traditional Indian sweet preserve made by slow-cooking whole fruit in sugar syrup until soft and glossy.', 'APAR Amla Murabba uses whole Indian gooseberries (amla), made the way it has been made in Indian homes for generations.'],
+      uses: ['One piece a day with breakfast', 'With a glass of warm milk', 'As a traditional winter treat', 'Served with meals as a sweet side'],
+      faqs: [['What is amla murabba?', 'Amla murabba is whole Indian gooseberry (amla) slow-cooked in sugar syrup. It is a traditional sweet preserve eaten across India, especially in winter.'], ['How do I eat amla murabba?', 'Most people eat one piece a day, often with breakfast or with milk.'], ['How should I store murabba?', 'Keep it in a cool, dry place. After opening, keep the jar closed and always use a clean, dry spoon.']]
+    },
+    'dry-fruits': {
+      kw: 'Dry Fruits', title: 'Buy APAR Dry Fruits Online · Kaju, Badam & Kishmish from Jaipur',
+      desc: 'Buy APAR dry fruits online: premium kaju (cashews), California badam (almonds) and kishmish (raisins), carefully graded and packed. For snacking, sweets and gifting.',
+      h1: 'APAR Dry Fruits', sub: 'Premium kaju, badam and kishmish, carefully graded',
+      hindi: 'ड्राई फ्रूट्स ऑनलाइन खरीदें · काजू, बादाम, किशमिश',
+      intro: ['APAR Dry Fruits are carefully graded and packed to keep them fresh and crunchy, from whole cashews to California almonds and sweet seedless raisins.', 'Use them for daily snacking, in sweets and cooking, or as a thoughtful gift for festivals and weddings.'],
+      uses: ['Soaked almonds in the morning', 'Daily healthy snacking', 'Kheer, halwa, pulao and sweets', 'Baking cakes and cookies', 'Diwali, wedding and corporate gifting'],
+      faqs: [['Are APAR cashews whole?', 'Yes. APAR Premium Kaju are whole cashews, graded for size.'], ['How should I store dry fruits?', 'Close the pack tightly after opening and keep it in a cool, dry place. In hot weather you can keep dry fruits in the fridge.'], ['Do you make dry fruit gift boxes?', 'Yes. For festive or corporate gifting in bulk, message us on WhatsApp for custom boxes and prices.']]
+    },
+    'honey': {
+      kw: 'Honey', title: 'Buy APAR Honey Online · Pure & Natural Indian Honey',
+      desc: 'Buy APAR Honey online: pure and natural Indian honey, golden and rich in taste. Enjoy with warm water and lemon, in tea, on toast and in desserts. Cash on delivery available.',
+      h1: 'APAR Honey', sub: 'Pure and natural Indian honey',
+      hindi: 'शहद ऑनलाइन खरीदें · APAR शुद्ध और प्राकृतिक शहद',
+      intro: ['APAR Honey is pure, natural Indian honey with a rich golden colour and a smooth, full taste.', 'Add it to your morning warm water and lemon, sweeten your tea, drizzle it on toast and pancakes, or use it in desserts.'],
+      uses: ['Warm water with lemon in the morning', 'Natural sweetener for tea and milk', 'On toast, pancakes and oats', 'In desserts, dressings and marinades', 'With APAR Gulkand'],
+      faqs: [['Why has my honey become solid?', 'Natural honey can crystallise in cold weather. This is normal. Place the closed jar in warm water for a few minutes and it becomes liquid again.'], ['How should I store honey?', 'Keep it in a cool, dry place away from sunlight and always use a clean, dry spoon. Honey does not need to be refrigerated.'], ['Can babies have honey?', 'Honey should not be given to infants below 1 year of age.']]
+    }
+  },
   wholesale: {
     slug: 'wholesale', title: 'Gulkand, Tutti Frutti & Mouth Freshener Manufacturer in Jaipur · Wholesale | Apar Fragrances',
-    desc: 'Apar Fragrances, Jaipur: manufacturer and wholesale supplier of gulkand, tutti frutti, lacha tutti frutti, karonda cherry and lacha supari since 2017. Bulk orders for bakeries, sweet shops, hotels and distributors.',
+    desc: 'Apar Fragrances, Jaipur: manufacturer and wholesale supplier of gulkand, tutti frutti, lacha tutti frutti, karonda cherry, lacha supari, mukhwas and more since 2017. Bulk orders for bakeries, sweet shops, hotels, caterers and distributors.',
     h1: 'Manufacturer & Wholesale Supplier in Jaipur', sub: 'Gulkand · Tutti Frutti · Lacha Tutti Frutti · Karonda Cherry · Lacha Supari',
     hindi: 'जयपुर में गुलकंद, टूटी फ्रूटी और माउथ फ्रेशनर के निर्माता और थोक विक्रेता'
   },
   about: {
     slug: 'about', title: 'About Apar Fragrances, Jaipur · The Story of APAR',
-    desc: 'Apar Fragrances is a Jaipur-based maker of gulkand, tutti frutti, karonda cherry, lacha tutti frutti and mouth fresheners since 2017, now available online as APAR.',
+    desc: 'Apar Fragrances is a Jaipur-based maker of gulkand, tutti frutti, karonda cherry, lacha tutti frutti, mukhwas and mouth fresheners since 2017, now available online as APAR, along with makhana, murabba and dry fruits.',
     h1: 'About APAR', sub: 'Traditional Indian flavours from Jaipur, since 2017'
   },
   faq: { slug: 'faq', title: 'FAQs · Orders, Delivery & Products | APAR', desc: 'Answers about ordering APAR products online: delivery charges, cash on delivery, cancellations, returns and bulk orders.', h1: 'Frequently asked questions' },
