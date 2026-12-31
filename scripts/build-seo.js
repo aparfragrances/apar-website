@@ -51,6 +51,9 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
     return { ...base, ...p, img: p.img || base.img };
   });
   const vars = p => p.v.map(([size, g, mrp, price, stock, sku], i) => { const o = px[p.id + ':' + i] || {}; return { i, size, sku, mrp: o.mrp ?? mrp, price: o.price ?? price, stock: o.stock ?? stock }; });
+  // Cash on delivery is on if any delivery zone allows it (Admin → Settings → Delivery).
+  const codOn = Object.values(Object.assign({}, (D.SHIP_DEFAULT || {}).cod, (cat.shipping || {}).cod || {})).some(Boolean);
+  const noCod = t => codOn ? t : String(t).replace(/ ?Cash on delivery available[.,]?/gi, '').replace(/UPI, cards or cash on delivery/g, 'UPI or cards').trim();
   const site = Object.assign({ phone: D.CONTACT.phone, email: D.CONTACT.email, address: D.CONTACT.address, legalName: 'Apar Fragrances' }, cat.site || {});
   if (!site.fssai) site.fssai = '12217026000698';
   const phoneIntl = '+91' + String(site.phone || '').replace(/\D/g, '').slice(-10);
@@ -76,9 +79,9 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(noCod(desc))}">
 <link rel="canonical" href="${canon}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="APAR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(abs(img))}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="APAR"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(noCod(desc))}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(abs(img))}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +90,7 @@ const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(
 ${ld(graph)}
 </head>
 <body>
-<div class="ann">Cash on delivery available · Made in Jaipur</div>
+<div class="ann">${codOn ? 'Cash on delivery available' : 'Secure online payment'} · Made in Jaipur</div>
 <header class="hd"><a href="/" class="logo" aria-label="APAR home"><img src="/assets/img/logo-light.webp" alt="APAR" width="92" height="44"></a>
 <nav aria-label="Main">${NAV.map(([l, u]) => `<a href="${u}">${l}</a>`).join('')}</nav>
 <a class="cart" href="/#/cart">Cart</a></header>
@@ -184,7 +187,9 @@ ${t.faqs ? faqBlock(t.faqs) : ''}${relatedCards(related)}`;
   }
 
   // Write pages + sitemap
-  for (const pg of pages) { const dir = path.join(PUB, pg.url); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), pg.html); }
+  const codFix = h => codOn ? h : h.replace(/<li>Cash on delivery<\/li>/g, '<li>Secure online payment</li>').replace(/UPI, cards or cash on delivery/g, 'UPI or cards').replace(/card, net banking or cash on delivery/g, 'card or net banking').replace(/ ?Cash on delivery available[.,]?/g, '')
+    .replace(/(Is cash on delivery available\?[\s\S]*?<p>|"name":"Is cash on delivery available\?","acceptedAnswer":\{"@type":"Answer","text":")COD is available[^<"]*/g, '$1Cash on delivery is paused for now. Please pay online by UPI, card or net banking.');
+  for (const pg of pages) { const dir = path.join(PUB, pg.url); fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'index.html'), codFix(pg.html)); }
   const today = new Date().toISOString().slice(0, 10);
   const urls = ['/', ...pages.map(p => p.url)];
   fs.writeFileSync(path.join(PUB, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.startsWith('/guides') ? '0.6' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);

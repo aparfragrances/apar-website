@@ -11,9 +11,9 @@
 <script src="assets/js/dc-runtime.js?v=951ae391"></script>
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/assets/img/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana &amp; Dry Fruits</title>
-<meta name="description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online with cash on delivery, or enquire for bulk supply.">
+<meta name="description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online, delivered across India, or enquire for bulk supply.">
 <link rel="canonical" href="https://aparfragrances.com/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="APAR"><meta property="og:title" content="APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana &amp; Dry Fruits"><meta property="og:description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online with cash on delivery, or enquire for bulk supply."><meta property="og:url" content="https://aparfragrances.com/"><meta property="og:image" content="https://aparfragrances.com/assets/img/og-apar.jpg">
+<meta property="og:type" content="website"><meta property="og:site_name" content="APAR"><meta property="og:title" content="APAR by Apar Fragrances, Jaipur · Gulkand, Tutti Frutti, Mukhwas, Makhana &amp; Dry Fruits"><meta property="og:description" content="Apar Fragrances, Jaipur (since 2017): makers of APAR Gulkand, Tutti Frutti, Karonda Cherry, Lacha Supari, Mukhwas, Makhana, Pocket Paan, Murabba and Dry Fruits. Shop online, delivered across India, or enquire for bulk supply."><meta property="og:url" content="https://aparfragrances.com/"><meta property="og:image" content="https://aparfragrances.com/assets/img/og-apar.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
@@ -791,7 +791,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, w = s.w, isMobile = w < 960, { page, id } = s.route;
     const SITE = (window.APAR_DATA && window.APAR_DATA.SITE) || {};
-    const base = { bootOpacity: s.booting ? 1 : 0, bootVis: s.booting ? 'visible' : 'hidden', isMobile, isDesktop: !isMobile, announce: SITE.announce || 'Code APAR10 for 10% off · Cash on delivery available', fssaiText: '© APAR, Jaipur · FSSAI licence: ' + (SITE.fssai || '12217026000698') + (SITE.gstin ? ' · GSTIN ' + SITE.gstin : '') };
+    const base = { bootOpacity: s.booting ? 1 : 0, bootVis: s.booting ? 'visible' : 'hidden', isMobile, isDesktop: !isMobile, announce: SITE.announce || ('Code APAR10 for 10% off · ' + (Object.values((window.APAR_DATA.SHIP || {}).cod || {}).some(Boolean) ? 'Cash on delivery available' : 'Secure online payment by UPI & cards')), fssaiText: '© APAR, Jaipur · FSSAI licence: ' + (SITE.fssai || '12217026000698') + (SITE.gstin ? ' · GSTIN ' + SITE.gstin : '') };
     if (!s.ready) return { ...base, isHome: true, headerBg: 'transparent', mainPad: '0', fadeOpacity: 1, heroGrid: '1fr' };
     const S = window.AparStore, D = window.APAR_DATA, inr = S.inr, pill = S.pill;
     const home = page === 'home' || page === '', solid = !home || s.scrolled || s.menuOpen;
