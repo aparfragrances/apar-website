@@ -159,7 +159,7 @@
   };
 
   // ---------------- Settings ----------------
-  const SITE_FIELDS = [['legalName', 'Registered business name', 'As on GST certificate'], ['address', 'Business address', 'Used on invoices and labels'], ['state', 'State', 'Rajasthan'], ['phone', 'Business phone', '78519 78274'], ['email', 'Business email', 'aparfragrances@gmail.com'], ['gstin', 'GSTIN', '15 characters'], ['fssai', 'FSSAI licence no.', '14 digits'], ['announce', 'Announcement bar (top of website)', 'Free delivery on orders above ₹499 · Code APAR10 for 10% off'], ['notifyEmail', 'Send new-order emails to', 'aparfragrances@gmail.com'], ['lowStock', 'Low-stock alert at (units)', '10']];
+  const SITE_FIELDS = [['legalName', 'Registered business name', 'As on GST certificate'], ['address', 'Business address', 'Used on invoices and labels'], ['state', 'State', 'Rajasthan'], ['phone', 'Business phone', '78519 78274'], ['email', 'Business email', 'aparfragrances@gmail.com'], ['gstin', 'GSTIN', '15 characters'], ['fssai', 'FSSAI licence no.', '14 digits'], ['announce', 'Announcement bar (top of website)', 'Free delivery on orders above ₹499 · Code APAR10 for 10% off'], ['notifyEmail', 'Send new-order emails to (separate with commas)', 'aparfragrances@gmail.com, other@email.com'], ['lowStock', 'Low-stock alert at (units)', '10']];
   A.Settings = function ({ data, role }) {
     const cat = data.catalog;
     const [s, setS] = useState(null), [busy, setBusy] = useState(false);

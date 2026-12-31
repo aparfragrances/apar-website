@@ -229,10 +229,14 @@ export async function notifyNewOrder(o, assets) {
   if (!emailReady()) return;
   let site = {}, products = D.PRODUCTS;
   try { const s = await db().doc('settings/catalog').get(); if (s.exists) { const c = s.data(); site = c.site || {}; if (Array.isArray(c.products) && c.products.length) products = c.products; } } catch (e) { }
-  const owner = site.notifyEmail || ENV.NOTIFY_EMAIL || adminEmails()[0];
+  // Everyone who gets a copy of each new order: the email(s) in Admin → Settings ("Send new-order emails to",
+  // comma-separated allowed), NOTIFY_EMAIL if set, and the owners below.
+  const ALWAYS_NOTIFY = ['nikhil.gupta0106@gmail.com', 'rkgupta45@rediffmail.com'];
+  const owners = [...new Set([...String(site.notifyEmail || ENV.NOTIFY_EMAIL || adminEmails()[0] || '').split(/[,;\s]+/), ...ALWAYS_NOTIFY].map(x => x.trim().toLowerCase()).filter(x => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)))];
   let att;
   try { const { invoicePdf } = await import('./pdf.js'); const pdf = await invoicePdf(o, site, products, assets); if (pdf) att = [{ filename: 'APAR-Invoice-' + o.id + '.pdf', content: pdf, contentType: 'application/pdf' }]; } catch (e) { console.error('invoice pdf', e && e.message); }
-  const jobs = [sendMail(owner, `New order ${o.id} · ${rupee(o.total)} · ${o.pay}`, orderEmailHtml(o, 'New order received', `${esc(o.name)} (${esc(o.phone)}) just placed an order. Open the admin app to pack it.`, site), att)];
+  const ownerHtml = orderEmailHtml(o, 'New order received', `${esc(o.name)} (${esc(o.phone)}) just placed an order. Open the admin app to pack it.`, site);
+  const jobs = owners.map(to => sendMail(to, `New order ${o.id} · ${rupee(o.total)} · ${o.pay}`, ownerHtml, att));
   if (o.email) jobs.push(sendMail(o.email, `Your APAR order ${o.id} is confirmed`, orderEmailHtml(o, 'Thank you for your order', 'We have received your order and will pack it soon. Your tax invoice is attached to this email as a PDF. We will email you again when it ships.', site), att));
   await Promise.all(jobs);
 }
